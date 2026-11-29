@@ -14,15 +14,25 @@ export default function Hero() {
         <p className="hero-role">{resume.basics.title}</p>
         <p className="hero-intro">{resume.hero.intro}</p>
         <div className="hero-actions">
-          <a className="button button-primary" href="#projects">
-            Explore projects <span aria-hidden="true">↗</span>
-          </a>
+          <button
+            className="button button-primary"
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent('portfolio:open-agent'))}
+          >
+            Talk to my AI agent <span aria-hidden="true">↗</span>
+          </button>
           <a className="button button-secondary" href="/Karan_Resume.pdf" download>
             Download resume <span aria-hidden="true">↓</span>
           </a>
         </div>
-        <div className="hero-stack" aria-label="Primary technologies">
-          {resume.hero.stack.map((item) => <span key={item}>{item}</span>)}
+        <div className="hero-marquee" aria-label="Primary technologies">
+          <div className="hero-marquee-track">
+            {[...resume.hero.stack, ...resume.hero.stack].map((item, index) => (
+              <span className="hero-marquee-chip" aria-hidden={index >= resume.hero.stack.length} key={`${item}-${index}`}>
+                {item}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
       <div className="hero-art">
@@ -45,7 +55,7 @@ export default function Hero() {
         <span>RELIABILITY</span>
       </div>
       <a className="scroll-cue" href="#about">
-        <span /> Scroll to explore
+        <span aria-hidden="true">↓</span> Scroll to explore
       </a>
     </section>
   )

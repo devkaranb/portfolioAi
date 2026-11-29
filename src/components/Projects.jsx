@@ -11,6 +11,28 @@ export default function Projects() {
       <div className="projects-grid">
         {resume.projects.map((project, index) => (
           <article className={`project-card reveal${index === 0 ? ' project-featured' : ''}`} key={project.name}>
+            <div className={`project-visual project-visual-${index === 0 ? 'pulse' : 'realtime'}`} aria-hidden="true">
+              {index === 0 ? (
+                <div className="project-dashboard">
+                  <div className="dashboard-top"><i /><i /><i /><span /></div>
+                  <div className="dashboard-body">
+                    <div className="dashboard-score" />
+                    <div className="dashboard-bars"><i /><i /><i /><i /></div>
+                  </div>
+                  <svg className="dashboard-chart" viewBox="0 0 220 54" preserveAspectRatio="none">
+                    <path d="M2 42 C28 38 29 18 53 24 S83 42 108 26 146 12 164 21 193 35 218 6" />
+                  </svg>
+                  <span className="project-visual-caption">ILLUSTRATIVE VISUAL</span>
+                </div>
+              ) : (
+                <div className="project-chat-visual">
+                  <span className="chat-visual-bubble">Real-time event</span>
+                  <span className="chat-visual-bubble is-reply">Message received</span>
+                  <span className="chat-visual-bubble">Notification sent</span>
+                  <span className="project-visual-caption">ILLUSTRATIVE VISUAL</span>
+                </div>
+              )}
+            </div>
             <div className="project-card-top">
               <span className="project-index">0{index + 1}</span>
               {project.status && <span className="status-pill"><span />{project.status}</span>}

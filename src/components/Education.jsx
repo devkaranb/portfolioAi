@@ -15,6 +15,11 @@ export default function Education() {
             <div>
               <h3>{item.degree}</h3>
               <p>{item.institution}</p>
+              {item.status === 'In progress' && (
+                <span className="education-progress" aria-label="Degree in progress">
+                  <i />
+                </span>
+              )}
             </div>
             <span className="education-status">{item.status}</span>
           </article>

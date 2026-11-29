@@ -1,8 +1,9 @@
-import React from 'react'
+import React, { useState } from 'react'
 import resume from '../data/resume.js'
 
 export default function Experience() {
   const experience = resume.experience
+  const [expanded, setExpanded] = useState(false)
 
   return (
     <section className="content-section section-wrap" id="experience" aria-labelledby="experience-title">
@@ -19,9 +20,17 @@ export default function Experience() {
           </div>
           <span className="experience-marker" aria-hidden="true">↗</span>
         </div>
-        <ul className="experience-list">
+        <ul className={`experience-list${expanded ? ' is-expanded' : ''}`}>
           {experience.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
         </ul>
+        <button
+          className="experience-more"
+          type="button"
+          aria-expanded={expanded}
+          onClick={() => setExpanded((current) => !current)}
+        >
+          {expanded ? 'Show less' : 'Show all experience'}
+        </button>
       </article>
     </section>
   )

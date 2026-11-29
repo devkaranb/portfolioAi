@@ -19,30 +19,62 @@ export default function App() {
       return
     }
 
-    const revealVisibleItems = () => {
-      revealItems.forEach((item) => {
-        const bounds = item.getBoundingClientRect()
-        if (bounds.top < window.innerHeight - 48 && bounds.bottom > 48) {
-          item.classList.add('is-visible')
+    document.documentElement.classList.add('motion-ready')
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
         }
+      })
+    }, { rootMargin: '0px 0px -80px 0px' })
+    revealItems.forEach((item) => observer.observe(item))
+
+    return () => {
+      observer.disconnect()
+      document.documentElement.classList.remove('motion-ready')
+    }
+  }, [])
+
+  useEffect(() => {
+    const progress = document.querySelector('.scroll-progress')
+    const root = document.documentElement
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let frame = 0
+
+    function updateProgress() {
+      frame = 0
+      const scrollable = root.scrollHeight - window.innerHeight
+      progress?.style.setProperty('--scroll-progress', `${scrollable > 0 ? window.scrollY / scrollable : 0}`)
+      root.classList.toggle('has-scrolled', window.scrollY > 24)
+    }
+
+    function handlePointerMove(event) {
+      if (!finePointer || reduceMotion || frame) return
+      frame = window.requestAnimationFrame(() => {
+        root.style.setProperty('--pointer-x', `${event.clientX}px`)
+        root.style.setProperty('--pointer-y', `${event.clientY}px`)
+        frame = 0
       })
     }
 
-    document.documentElement.classList.add('motion-ready')
-    revealVisibleItems()
-    window.addEventListener('scroll', revealVisibleItems, { passive: true })
-    window.addEventListener('resize', revealVisibleItems)
-
+    updateProgress()
+    window.addEventListener('scroll', updateProgress, { passive: true })
+    window.addEventListener('resize', updateProgress)
+    window.addEventListener('pointermove', handlePointerMove, { passive: true })
     return () => {
-      window.removeEventListener('scroll', revealVisibleItems)
-      window.removeEventListener('resize', revealVisibleItems)
-      document.documentElement.classList.remove('motion-ready')
+      window.removeEventListener('scroll', updateProgress)
+      window.removeEventListener('resize', updateProgress)
+      window.removeEventListener('pointermove', handlePointerMove)
+      if (frame) window.cancelAnimationFrame(frame)
     }
   }, [])
 
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to main content</a>
+      <div className="scroll-progress" aria-hidden="true" />
       <Nav />
       <main id="main-content">
         <Hero />
@@ -56,6 +88,7 @@ export default function App() {
       <footer className="site-footer">
         <span>Karan Bastola</span>
         <span>Backend Engineer · Delhi, India</span>
+        <a href="#home" className="back-to-top">Back to top ↑</a>
       </footer>
       <VoiceChat />
     </>

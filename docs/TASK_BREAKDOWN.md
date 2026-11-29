@@ -290,3 +290,29 @@ curl.exe -i -X POST http://localhost:3000/api/chat `
 **Done when:** the provided image is used consistently, loads correctly, and the responsive layout remains usable.
 
 **Implementation checks:** After the user reported the mobile avatar layout was not responsive, changed the mobile hero portrait to a larger centered rounded-square treatment with the full avatar image visible instead of cropping it into the desktop circle. After feedback that desktop text felt too close to the avatar, added responsive grid gutters and removed the overlapping "BACKEND / SYSTEMS" label. Verified loaded image dimensions and no horizontal overflow at 360px, 390px, 600px, 768px, 900px, 1024px, 1100px, and 1280px; confirmed the chat avatar and decorative alt text remain correct. `npm run build` succeeded. The user confirmed the avatar layouts are satisfactory.
+
+---
+
+## Task 10 — Violet/cyan portfolio and AI agent redesign `[ ] In progress`
+
+**Prompt**
+
+> Apply the supplied UI redesign to the portfolio: introduce the violet/cyan dark visual system, floating navigation, scroll progress and reveals, refreshed page sections, and responsive AI agent dock/panel with a state-driven orb. Keep the change UI-only: preserve all resume facts, API request/response behavior, speech recognition/synthesis logic, six-message history, URLs, deployment configuration, and dependencies. Keep keyboard and screen-reader access, mobile layouts, and reduced-motion behavior intact.
+
+**Files/scope**
+
+- `index.html`, `src/App.jsx`, `src/index.css`
+- Affected components under `src/components/`
+- This task entry only; do not change API/data/config or add dependencies.
+
+**Test after completion**
+
+1. Run `npm run build`.
+2. Run `npm run dev`, open `http://localhost:5173/`, check **360px, 390px, 768px, 1024px, 1280px, and 1536px**, and confirm no horizontal overflow or overlapping content.
+3. Open and close the AI agent from the dock, hero CTA, and navigation; check mobile full-screen and desktop dialog layouts, keyboard Escape/focus return, and body-scroll lock.
+4. Verify text questions, suggested questions, errors/retry, six-message history, voice input, spoken answers/stop, and unsupported speech-recognition fallback without changing `/api/chat` behavior.
+5. Check reduced-motion mode and keyboard-visible focus; confirm the page has no browser console errors.
+
+**Done when:** the UI redesign passes the implementation checks and the user confirms their own testing. Do not mark this task done before user confirmation.
+
+**Implementation checks (in progress):** `npm run build` succeeded. The Vite page loaded at `http://localhost:5173/`; checked 360px, 390px, 768px, 1024px, 1280px, and 1536px with no horizontal overflow. Verified the dock opens the mobile full-screen panel, Escape closes it, body scrolling is restored, and focus returns to the launcher. Local API and speech-device checks remain unverified in this pass.

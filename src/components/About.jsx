@@ -12,8 +12,18 @@ export default function About() {
         <p className="about-copy reveal">{resume.about}</p>
         <aside className="about-note reveal">
           <span className="note-index">PROFILE</span>
-          <strong>{resume.basics.experienceSummary}</strong>
-          <span>Building and supporting web applications across backend technology stacks.</span>
+          <div className="about-fact">
+            <span>EXPERIENCE</span>
+            <strong>{resume.basics.experienceSummary}</strong>
+          </div>
+          <div className="about-fact">
+            <span>LOCATION</span>
+            <strong>{resume.basics.location}</strong>
+          </div>
+          <div className="about-fact">
+            <span>LANGUAGES</span>
+            <strong>Hindi · English</strong>
+          </div>
         </aside>
       </div>
     </section>
