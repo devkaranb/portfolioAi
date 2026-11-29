@@ -155,7 +155,7 @@ input:focus-visible {
   background: rgba(18, 18, 25, 0.92);
 }
 
-.menu-toggle span {
+.menu-toggle > span:not(.menu-toggle-label) {
   width: 17px;
   height: 1px;
   background: #f4f4f6;
@@ -2674,18 +2674,7 @@ html.motion-ready .reveal:not(.is-visible) {
   }
 
   .menu-toggle {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    width: auto;
-    min-width: 44px;
-    grid-template-columns: 16px auto;
-    grid-template-rows: repeat(2, 3px);
-    align-content: center;
-    column-gap: 8px;
-    row-gap: 3px;
-    padding: 0 11px;
-    background: rgba(255, 255, 255, 0.04);
+    display: none;
   }
 
   .menu-toggle > span:first-child,
@@ -2706,8 +2695,12 @@ html.motion-ready .reveal:not(.is-visible) {
     grid-column: 2;
     grid-row: 1 / span 2;
     align-self: center;
+    width: auto;
+    height: auto;
+    background: none;
     color: #c8c4d4;
     font-size: 0.7rem;
+    white-space: nowrap;
   }
 
   .nav-links {
