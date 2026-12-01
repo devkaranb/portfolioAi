@@ -731,6 +731,22 @@ input:focus-visible {
   margin-top: auto;
 }
 
+.project-github-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  align-self: flex-start;
+  gap: 7px;
+  margin-top: 12px;
+  color: var(--accent-bright);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.project-github-link:hover {
+  color: #fff;
+}
+
 .education-list {
   border-top: 1px solid var(--border);
 }
