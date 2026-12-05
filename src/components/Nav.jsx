@@ -12,6 +12,12 @@ const links = [
 export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeLink, setActiveLink] = useState('')
+  const [theme, setTheme] = useState(() => localStorage.getItem('portfolio-theme') || 'dark')
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+    localStorage.setItem('portfolio-theme', theme)
+  }, [theme])
 
   useEffect(() => {
     const sections = links
@@ -45,11 +51,10 @@ export default function Nav() {
   }
 
   return (
-    <header className={`site-header${menuOpen ? ' menu-is-open' : ''}`}>
-      <nav className="nav-shell" aria-label="Main navigation">
-        <a className="brand" href="#home" onClick={closeMenu} aria-label="Karan Bastola, home">
-          <img className="brand-avatar" src="/avatar.jpg" alt="" width="34" height="34" />
-          <span>Karan Bastola</span>
+    <header className={`nav-shell${menuOpen ? ' menu-is-open' : ''}`}>
+      <nav className="nav" aria-label="Main navigation">
+        <a className="logo" href="#home" onClick={closeMenu} aria-label="Karan Bastola, home">
+          <b>~/</b>Karan Bastola
         </a>
         <button
           className="menu-toggle"
@@ -79,6 +84,14 @@ export default function Nav() {
           }}
         >
           Ask AI <span aria-hidden="true">↗</span>
+        </button>
+        <button
+          className="theme-toggle"
+          type="button"
+          aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+          onClick={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')}
+        >
+          ◐
         </button>
       </nav>
     </header>

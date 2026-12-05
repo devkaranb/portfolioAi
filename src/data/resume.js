@@ -56,15 +56,14 @@ const resume = {
     {
       name: 'WebPulse',
       subtitle: 'AI-Powered Website Health Monitoring Platform',
-      status: 'Local prototype',
-      githubUrl: 'https://github.com/devkaranb/WebPulse',
+      status: 'In development',
       description:
-        'A local-first website health checker built with Laravel, Livewire, and Tailwind, producing scored reports from website scans.',
+        'An AI-powered platform intended to monitor and analyze websites, identify quality issues, and help owners improve website health.',
       details: [
-        'Google sign-in, owner-scoped website management, scan history, and queued checks for SEO, security, links, and mobile.',
-        'Optional PageSpeed checks and AI explanations; deterministic scoring excludes unavailable checks. AI is disabled by default.',
+        'Planned analysis areas include SEO, performance, accessibility, broken links, mobile compatibility, metadata, and security indicators.',
+        'The Laravel 13 backend is planned to use the Laravel AI SDK for AI-assisted analysis and actionable recommendations.',
       ],
-      technologies: ['PHP 8.3+', 'Laravel 13', 'Livewire 4', 'Tailwind CSS 4', 'MySQL', 'Vite'],
+      technologies: ['Laravel 13', 'PHP', 'Laravel AI SDK'],
     },
     {
       name: 'Laravel Web Application',

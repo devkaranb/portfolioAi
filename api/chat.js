@@ -104,28 +104,48 @@ function parseMessages(body) {
 }
 
 async function readRequestBody(req) {
-  if (req.body !== undefined) return { body: req.body }
+  try {
+    if (req.body !== undefined) return { body: req.body }
+  } catch {
+    // The local Vercel runtime can throw while its body getter reads an
+    // already-streamed request; fall through to the raw stream reader.
+  }
 
   const contentLength = Number(req.headers['content-length'])
   if (Number.isFinite(contentLength) && contentLength > maxRequestBodyBytes) {
     return { error: 'Request body is too large.' }
   }
 
-  const chunks = []
-  let totalBytes = 0
-
-  for await (const chunk of req) {
-    const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)
-    totalBytes += buffer.length
-
-    if (totalBytes > maxRequestBodyBytes) {
-      return { error: 'Request body is too large.' }
-    }
-
-    chunks.push(buffer)
+  if (typeof req.on !== 'function') {
+    return { error: 'Unable to read the request body.' }
   }
 
-  return { body: Buffer.concat(chunks).toString('utf8') }
+  try {
+    const rawBody = await new Promise((resolve, reject) => {
+      const chunks = []
+      let totalBytes = 0
+
+      req.on('data', (chunk) => {
+        const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)
+        totalBytes += buffer.length
+        if (totalBytes > maxRequestBodyBytes) {
+          reject(new Error('Request body is too large'))
+          req.destroy()
+          return
+        }
+        chunks.push(buffer)
+      })
+      req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')))
+      req.on('error', reject)
+    })
+
+    return { body: rawBody }
+  } catch (error) {
+    if (error.message === 'Request body is too large') {
+      return { error: 'Request body is too large.' }
+    }
+    throw error
+  }
 }
 
 function checkRateLimit(ip) {

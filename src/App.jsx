@@ -37,7 +37,7 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    const progress = document.querySelector('.scroll-progress')
+    const progress = document.querySelector('.progress')
     const root = document.documentElement
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -46,7 +46,9 @@ export default function App() {
     function updateProgress() {
       frame = 0
       const scrollable = root.scrollHeight - window.innerHeight
-      progress?.style.setProperty('--scroll-progress', `${scrollable > 0 ? window.scrollY / scrollable : 0}`)
+      if (progress) {
+        progress.style.width = `${scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0}%`
+      }
       root.classList.toggle('has-scrolled', window.scrollY > 24)
     }
 
@@ -74,7 +76,12 @@ export default function App() {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to main content</a>
-      <div className="scroll-progress" aria-hidden="true" />
+      <div className="progress" aria-hidden="true" />
+      <div className="bg" aria-hidden="true">
+        <div className="blob b1" />
+        <div className="blob b2" />
+        <div className="blob b3" />
+      </div>
       <Nav />
       <main id="main-content">
         <Hero />
