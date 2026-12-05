@@ -104,13 +104,6 @@ function parseMessages(body) {
 }
 
 async function readRequestBody(req) {
-  try {
-    if (req.body !== undefined) return { body: req.body }
-  } catch {
-    // The local Vercel runtime can throw while its body getter reads an
-    // already-streamed request; fall through to the raw stream reader.
-  }
-
   const contentLength = Number(req.headers['content-length'])
   if (Number.isFinite(contentLength) && contentLength > maxRequestBodyBytes) {
     return { error: 'Request body is too large.' }
@@ -120,32 +113,29 @@ async function readRequestBody(req) {
     return { error: 'Unable to read the request body.' }
   }
 
-  try {
-    const rawBody = await new Promise((resolve, reject) => {
-      const chunks = []
-      let totalBytes = 0
+  return new Promise((resolve, reject) => {
+    const chunks = []
+    let totalBytes = 0
+    let tooLarge = false
 
-      req.on('data', (chunk) => {
-        const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)
-        totalBytes += buffer.length
-        if (totalBytes > maxRequestBodyBytes) {
-          reject(new Error('Request body is too large'))
-          req.destroy()
-          return
-        }
-        chunks.push(buffer)
-      })
-      req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')))
-      req.on('error', reject)
+    req.on('data', (chunk) => {
+      if (tooLarge) return
+      const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)
+      totalBytes += buffer.length
+      if (totalBytes > maxRequestBodyBytes) {
+        tooLarge = true
+        chunks.length = 0
+        return
+      }
+      chunks.push(buffer)
     })
-
-    return { body: rawBody }
-  } catch (error) {
-    if (error.message === 'Request body is too large') {
-      return { error: 'Request body is too large.' }
-    }
-    throw error
-  }
+    req.on('end', () => {
+      resolve(tooLarge
+        ? { error: 'Request body is too large.' }
+        : { body: Buffer.concat(chunks).toString('utf8') })
+    })
+    req.on('error', reject)
+  })
 }
 
 function checkRateLimit(ip) {

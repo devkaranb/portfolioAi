@@ -4,15 +4,9 @@ const suggestedQuestions = [
   "What's Karan's experience?",
   'What technologies does he use?',
   'Tell me about WebPulse',
-  'How can I contact Karan?',
 ]
 
 const maxHistory = 6
-const dockPrompts = [
-  'Ask about my Laravel experience...',
-  "What's Karan working on?",
-  'Explore the projects and stack...',
-]
 
 function AgentOrb({ state = 'idle', size = 40 }) {
   return (
@@ -93,14 +87,13 @@ export default function VoiceChat() {
   const [voiceStatus, setVoiceStatus] = useState('idle')
   const [speakAnswers, setSpeakAnswers] = useState(true)
   const [error, setError] = useState('')
-  const [dockPromptIndex, setDockPromptIndex] = useState(0)
-  const [thinkingStep, setThinkingStep] = useState(0)
+  const [caption, setCaption] = useState('Hi! Ask me anything about Karan’s work.')
+  const [captionIsUser, setCaptionIsUser] = useState(false)
   const [startWithVoice, setStartWithVoice] = useState(false)
   const isOpenRef = useRef(isOpen)
   const launcherRef = useRef(null)
   const panelRef = useRef(null)
   const inputRef = useRef(null)
-  const messageListRef = useRef(null)
   const wasOpenRef = useRef(false)
   const recognitionRef = useRef(null)
   const utteranceRef = useRef(null)
@@ -110,26 +103,6 @@ export default function VoiceChat() {
   useEffect(() => {
     speakAnswersRef.current = speakAnswers
   }, [speakAnswers])
-
-  useEffect(() => {
-    if (isOpen) return undefined
-    const timer = window.setInterval(() => {
-      setDockPromptIndex((index) => (index + 1) % dockPrompts.length)
-    }, 3000)
-    return () => window.clearInterval(timer)
-  }, [isOpen])
-
-  useEffect(() => {
-    if (!isLoading) {
-      setThinkingStep(0)
-      return undefined
-    }
-
-    const timer = window.setInterval(() => {
-      setThinkingStep((step) => (step + 1) % 2)
-    }, 1700)
-    return () => window.clearInterval(timer)
-  }, [isLoading])
 
   useEffect(() => {
     function openAgent(event) {
@@ -181,7 +154,7 @@ export default function VoiceChat() {
     if (!isOpen) return undefined
 
     wasOpenRef.current = true
-    inputRef.current?.focus()
+    panelRef.current?.focus()
 
     function handlePanelKeys(event) {
       if (event.key === 'Escape') {
@@ -212,17 +185,11 @@ export default function VoiceChat() {
   }, [isOpen])
 
   useEffect(() => {
-    if (isOpen && !isLoading) inputRef.current?.focus()
     if (!isOpen && wasOpenRef.current) {
       wasOpenRef.current = false
       launcherRef.current?.focus()
     }
-  }, [isOpen, isLoading])
-
-  useEffect(() => {
-    const list = messageListRef.current
-    if (list) list.scrollTop = list.scrollHeight
-  }, [messages, isLoading])
+  }, [isOpen])
 
   function closePanel() {
     recognitionRef.current?.abort()
@@ -268,6 +235,10 @@ export default function VoiceChat() {
       }
 
       if (transcript) setInput(transcript.trim())
+      if (transcript) {
+        setCaption(`“${transcript.trim()}”`)
+        setCaptionIsUser(true)
+      }
       if (finalTranscript.trim()) {
         const spokenQuestion = finalTranscript.trim()
         recognitionRef.current = null
@@ -306,8 +277,7 @@ export default function VoiceChat() {
 
   function speakAnswer(text) {
     if (!speakAnswersRef.current || !speechSupported || !isOpenRef.current) {
-      setVoiceStatus('idle')
-      return
+      return false
     }
 
     const utterance = new window.SpeechSynthesisUtterance(text)
@@ -340,13 +310,16 @@ export default function VoiceChat() {
     }
     utteranceRef.current = utterance
     window.speechSynthesis.speak(utterance)
+    return true
   }
 
   async function sendMessage(event, suggestedText, retry = false) {
     event?.preventDefault()
+    const submittedFromForm = Boolean(event)
     const rawContent = retry ? messages[messages.length - 1]?.content : (suggestedText ?? input)
     const content = rawContent?.trim() || ''
     if (!content || content.length > 500 || isLoading) return
+    stopSpeaking()
 
     const nextMessages = retry ? messages : [...messages, { role: 'user', content }].slice(-maxHistory)
     if (!retry) {
@@ -354,6 +327,8 @@ export default function VoiceChat() {
       setInput('')
     }
     setError('')
+    setCaption(`“${content}”`)
+    setCaptionIsUser(true)
     setIsLoading(true)
     setVoiceStatus('thinking')
 
@@ -378,11 +353,15 @@ export default function VoiceChat() {
       }
 
       const reply = payload.reply.trim()
+      setCaption(reply)
+      setCaptionIsUser(false)
+      setVoiceStatus('speaking')
       setMessages((current) => [
         ...current,
         { role: 'assistant', content: reply },
       ].slice(-maxHistory))
-      speakAnswer(reply)
+      const speechStarted = speakAnswer(reply)
+      if (!speechStarted) window.setTimeout(() => setVoiceStatus('idle'), 700)
     } catch (requestError) {
       setError(
         requestError instanceof TypeError
@@ -391,8 +370,8 @@ export default function VoiceChat() {
       )
     } finally {
       setIsLoading(false)
-      setVoiceStatus((current) => current === 'thinking' ? 'idle' : current)
-      inputRef.current?.focus()
+      setVoiceStatus((current) => ['listening', 'thinking'].includes(current) ? 'idle' : current)
+      if (submittedFromForm) inputRef.current?.focus()
     }
   }
 
@@ -419,20 +398,9 @@ export default function VoiceChat() {
         >
           <AgentOrb state="idle" />
           <span className="agent-dock-copy">
-            <strong>Karan’s AI</strong>
-            <span key={dockPromptIndex}>{dockPrompts[dockPromptIndex]}</span>
+            <strong>Ask my AI</strong>
           </span>
         </button>
-        {recognitionSupported && (
-          <button
-            className="agent-dock-mic"
-            type="button"
-            aria-label="Open Karan's AI and start listening"
-            onClick={() => window.dispatchEvent(new CustomEvent('portfolio:open-agent', { detail: { listen: true } }))}
-          >
-            <ChatIcon type="mic" />
-          </button>
-        )}
       </div>
 
       {isOpen && (
@@ -442,21 +410,11 @@ export default function VoiceChat() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="voice-chat-title"
+          tabIndex="-1"
         >
           <div className="agent-panel-handle" aria-hidden="true"><span /></div>
-          <header className="voice-chat-header">
-            <div className="voice-chat-heading">
-              <AgentOrb state={voiceStatus} size={38} />
-              <div>
-                <h2 id="voice-chat-title">Karan’s AI</h2>
-                <p className={`agent-status agent-status-${voiceStatus}`}>
-                  {voiceStatus === 'listening' && 'Listening...'}
-                  {voiceStatus === 'thinking' && 'Thinking...'}
-                  {voiceStatus === 'speaking' && 'Speaking...'}
-                  {voiceStatus === 'idle' && 'Online · Ask about Karan'}
-                </p>
-              </div>
-            </div>
+          <header className="agent-heading">
+            <span className="agent-heading-label" id="voice-chat-title"><i className="live" />AI agent</span>
             <button
               className="voice-chat-close"
               type="button"
@@ -466,97 +424,69 @@ export default function VoiceChat() {
               <ChatIcon type="close" />
             </button>
           </header>
-          {!messages.length && (
-            <div className="agent-stage">
-              <AgentOrb state={voiceStatus} size={220} />
-              {isLoading && (
-                <p className="agent-thinking-line" role="status" aria-live="polite">
-                  {thinkingStep === 0 ? 'Reading resume...' : 'Finding the answer...'}
-                </p>
-              )}
-              {voiceStatus === 'listening' && (
-                <p className="agent-live-transcript" aria-live="polite">{input || 'Listening for your question...'}</p>
-              )}
-              {voiceStatus === 'idle' && (
-                <p className="agent-greeting">Hi, I’m Karan’s AI. Ask me anything about his work, stack or projects.</p>
-              )}
-            </div>
-          )}
-
-          <div
-            ref={messageListRef}
-            className={`voice-chat-messages agent-transcript${messages.length ? ' has-messages' : ''}`}
-            role="log"
-            aria-label="Conversation transcript"
-            aria-live="polite"
-            aria-relevant="additions text"
-          >
-            {messages.map((message, index) => (
-              <div
-                className={`voice-chat-message voice-chat-message-${message.role}`}
-                key={`${message.role}-${index}`}
-              >
-                <span className="voice-chat-message-label">{message.role === 'user' ? 'YOU' : 'AGENT'}</span>
-                <p aria-label={message.content}>
-                  <span aria-hidden="true">
-                    {message.content.split(/(\s+)/).map((word, wordIndex) => (
-                      <span className="agent-word" style={{ '--word-index': Math.min(wordIndex, 40) }} key={`${wordIndex}-${word}`}>
-                        {word}
-                      </span>
-                    ))}
-                  </span>
-                </p>
-              </div>
-            ))}
-            {isLoading && (
-              <div className="voice-chat-thinking" role="status">
-                <span className="voice-chat-message-label">AGENT</span>
-                <span className="voice-chat-dots" aria-hidden="true"><i /><i /><i /></span>
-                <span className="sr-only">Preparing an answer</span>
-              </div>
-            )}
-          </div>
-
-          {error && (
-            <div className="voice-chat-error" role="alert">
-              <p>{error}</p>
-              {messages[messages.length - 1]?.role === 'user' && (
-                <button type="button" disabled={isLoading} onClick={(event) => sendMessage(event, null, true)}>
-                  Try again
-                </button>
-              )}
-            </div>
-          )}
-
-          {!messages.length && (
-            <div className="voice-chat-suggestions" aria-label="Suggested questions">
-              {suggestedQuestions.map((question) => (
+          <div className={`agent-body agent-body-${voiceStatus}`} data-state={voiceStatus}>
+            <div className="agent-orb-wrap">
+              <span className="agent-ripple" />
+              <span className="agent-ripple" />
+              <span className="agent-ripple" />
+              {recognitionSupported ? (
                 <button
-                  key={question}
+                  className="agent-orb-button"
                   type="button"
+                  aria-label={voiceStatus === 'listening' ? 'Stop listening' : 'Tap to talk'}
+                  aria-pressed={voiceStatus === 'listening'}
                   disabled={isLoading}
-                  onClick={() => sendMessage(null, question)}
+                  onClick={startListening}
                 >
-                  {question}
+                  <ChatIcon type="mic" />
                 </button>
+              ) : (
+                <span className="agent-orb-button" aria-hidden="true"><ChatIcon type="mic" /></span>
+              )}
+            </div>
+            <div className={`agent-state agent-state-${voiceStatus}`} role="status" aria-live="polite">
+              {voiceStatus === 'idle' && 'Idle · tap to talk'}
+              {voiceStatus === 'listening' && 'Listening…'}
+              {voiceStatus === 'thinking' && 'Thinking'}
+              {voiceStatus === 'speaking' && 'Speaking…'}
+            </div>
+            <div className={`agent-wave agent-wave-${voiceStatus}`} aria-hidden="true">
+              {Array.from({ length: 32 }, (_, index) => (
+                <i key={index} style={{ '--i': index }} />
               ))}
             </div>
-          )}
-
-          <div className="agent-controls">
-            {recognitionSupported && (
-              <button
-                className={`voice-chat-mic agent-main-mic${voiceStatus === 'listening' ? ' is-listening' : ''}`}
-                type="button"
-                aria-label={voiceStatus === 'listening' ? 'Stop listening' : 'Ask using your voice'}
-                aria-pressed={voiceStatus === 'listening'}
-                disabled={isLoading}
-                onClick={startListening}
-              >
-                <ChatIcon type="mic" />
-              </button>
+            <div className={`agent-caption${captionIsUser ? ' is-user' : ''}`} aria-live="polite">
+              {captionIsUser || isLoading
+                ? caption
+                : caption.split(/(\s+)/).map((part, index) => part.trim()
+                  ? <span className="agent-word" style={{ '--word-index': Math.min(index, 24) }} key={`${index}-${part}`}>{part}</span>
+                  : part)}
+            </div>
+            {error && (
+              <div className="agent-error" role="alert">
+                <p>{error}</p>
+                {messages[messages.length - 1]?.role === 'user' && (
+                  <button type="button" disabled={isLoading} onClick={(event) => sendMessage(event, null, true)}>
+                    Try again
+                  </button>
+                )}
+              </div>
             )}
-            <form className="voice-chat-form" onSubmit={(event) => sendMessage(event)}>
+            {!error && (
+              <div className="agent-suggestions" aria-label="Suggested questions">
+                {suggestedQuestions.map((question) => (
+                  <button
+                    key={question}
+                    type="button"
+                    disabled={isLoading}
+                    onClick={() => sendMessage(null, question)}
+                  >
+                    {question}
+                  </button>
+                ))}
+              </div>
+            )}
+            <form className="agent-command" onSubmit={(event) => sendMessage(event)}>
             <label className="sr-only" htmlFor="voice-chat-input">Your message</label>
             <input
               ref={inputRef}
@@ -571,7 +501,7 @@ export default function VoiceChat() {
             />
             {voiceStatus === 'speaking' && (
               <button
-                className="voice-chat-stop"
+                className="agent-stop-button"
                 type="button"
                 aria-label="Stop speaking"
                 onClick={stopSpeaking}
@@ -580,37 +510,32 @@ export default function VoiceChat() {
               </button>
             )}
             <button
-              className="voice-chat-send"
+              className="agent-send-button"
               type="submit"
-              aria-label="Send message"
               disabled={isLoading || !input.trim()}
             >
-              <ChatIcon type="send" />
+              Send
             </button>
             </form>
-          </div>
-          <div className="voice-chat-options">
-            {speechSupported && (
-              <label className="voice-chat-speak-toggle">
-                <input
-                  className="sr-only"
-                  type="checkbox"
-                  checked={speakAnswers}
-                  onChange={(event) => {
-                    setSpeakAnswers(event.target.checked)
-                    if (!event.target.checked) stopSpeaking()
-                  }}
-                />
-                <span className={`agent-speak-icon${speakAnswers ? ' is-enabled' : ''}`} aria-hidden="true">
-                  <ChatIcon type="speaker" />
-                </span>
-                <span>Speak answers</span>
-              </label>
-            )}
+            <div className="agent-footer">
+              {speechSupported && (
+                <label className="agent-speak-toggle">
+                  <input
+                    type="checkbox"
+                    checked={speakAnswers}
+                    onChange={(event) => {
+                      setSpeakAnswers(event.target.checked)
+                      if (!event.target.checked) stopSpeaking()
+                    }}
+                  />
+                  <span>Speak answers</span>
+                </label>
+              )}
             {!recognitionSupported && (
-              <span className="voice-chat-voice-note">Voice input isn't supported here. You can still type.</span>
+                <span className="agent-voice-note">Voice input isn’t supported here. You can still type.</span>
             )}
-            <p className="voice-chat-footnote">Answers are based on Karan's resume.</p>
+              <span className="agent-footnote">Answers based on Karan’s resume</span>
+            </div>
           </div>
         </section>
       )}
