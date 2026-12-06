@@ -24,7 +24,7 @@ Backend developer with 2+ years of professional experience building, maintaining
 - Authentication and security: authentication, authorization, session management, JWT, OAuth 2.0
 - Server and infrastructure: Nginx, load-balancing concepts, server configuration
 - Frontend: HTML5, CSS3, AngularJS, AJAX, Bootstrap
-- Tools and engineering: Git, version control, debugging, performance optimization, production support
+- Tools and engineering: Git, Docker, version control, debugging, performance optimization, production support
 
 ## Experience
 
@@ -41,15 +41,17 @@ Backend developer with 2+ years of professional experience building, maintaining
 
 ## Projects
 
-### WebPulse: AI-Powered Website Health Monitoring Platform (IN DEVELOPMENT)
+### WebPulse: AI-Powered Website Health Monitoring Platform (COMPLETED)
 
 - Tech: Laravel 13, PHP, Laravel AI SDK.
-- Status: currently in development. Everything below describes the intended product scope, not finished features.
-- An AI-powered platform intended to monitor and analyze websites, identify potential quality issues, and help users improve website health.
-- Backend is being built with Laravel 13, with the Laravel AI SDK for AI-assisted analysis and recommendations.
-- Designing a website health scoring approach to communicate quality and prioritize improvements.
-- Planned analysis areas: SEO, performance, accessibility, broken links, mobile compatibility, metadata, and security indicators.
-- Goal: clear, actionable recommendations that help website owners understand issues and improvements.
+- GitHub repository: https://github.com/devkaranb/WebPulse
+- Docker Hub image repository: https://hub.docker.com/repository/docker/karanbastola87/webpulse/
+- Status: completed.
+- Built an AI-powered platform to monitor and analyze websites, identify quality issues, and help users improve website health.
+- Built the backend with Laravel 13 and the Laravel AI SDK for AI-assisted analysis and recommendations.
+- Implemented a website health scoring approach to communicate quality and prioritize improvements.
+- Analysis areas include SEO, performance, accessibility, broken links, mobile compatibility, metadata, and security indicators.
+- Provides actionable recommendations to help website owners understand issues and improvements.
 
 ### Laravel Web Application with Real-Time Features (2025)
 

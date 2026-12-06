@@ -33,7 +33,7 @@ const resume = {
     { group: 'Frontend', items: ['HTML5', 'CSS3', 'AngularJS', 'AJAX', 'Bootstrap'] },
     {
       group: 'Tools & Engineering',
-      items: ['Git', 'Version control', 'Debugging', 'Performance optimization', 'Production support'],
+      items: ['Git', 'Docker', 'Version control', 'Debugging', 'Performance optimization', 'Production support'],
     },
   ],
   experience: {
@@ -56,14 +56,16 @@ const resume = {
     {
       name: 'WebPulse',
       subtitle: 'AI-Powered Website Health Monitoring Platform',
-      status: 'In development',
+      status: 'Completed',
       description:
-        'An AI-powered platform intended to monitor and analyze websites, identify quality issues, and help owners improve website health.',
+        'An AI-powered platform built to monitor and analyze websites, identify quality issues, and help owners improve website health.',
       details: [
-        'Planned analysis areas include SEO, performance, accessibility, broken links, mobile compatibility, metadata, and security indicators.',
-        'The Laravel 13 backend is planned to use the Laravel AI SDK for AI-assisted analysis and actionable recommendations.',
+        'Analyzes SEO, performance, accessibility, broken links, mobile compatibility, metadata, and security indicators.',
+        'Uses a Laravel 13 backend and the Laravel AI SDK for AI-assisted analysis and actionable recommendations.',
       ],
       technologies: ['Laravel 13', 'PHP', 'Laravel AI SDK'],
+      githubUrl: 'https://github.com/devkaranb/WebPulse',
+      dockerHubUrl: 'https://hub.docker.com/repository/docker/karanbastola87/webpulse/',
     },
     {
       name: 'Laravel Web Application',

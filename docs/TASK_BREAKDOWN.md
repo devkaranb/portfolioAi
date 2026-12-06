@@ -67,7 +67,7 @@ This plan follows `AGENTS.md`, `docs/PROJECT_SPEC.md`, and `docs/RESUME_KNOWLEDG
 
 **Prompt**
 
-> Create `src/data/resume.js` as the single source of truth for public portfolio content, then implement the static sections in the specified order: Hero, About, Skills, Experience, Projects, Education, and Contact. Use only facts from `docs/RESUME_KNOWLEDGE.md`. Keep the phone number in data but do not render it. Mark WebPulse as in development and describe its features only as planned scope. Add working anchor navigation and a download link to `/Karan_Resume.pdf`.
+> Create `src/data/resume.js` as the single source of truth for public portfolio content, then implement the static sections in the specified order: Hero, About, Skills, Experience, Projects, Education, and Contact. Use only facts from `docs/RESUME_KNOWLEDGE.md`. Keep the phone number in data but do not render it. Mark WebPulse as completed and describe its delivered functionality. Add working anchor navigation and a download link to `/Karan_Resume.pdf`.
 
 **Files/scope**
 
@@ -83,7 +83,7 @@ This plan follows `AGENTS.md`, `docs/PROJECT_SPEC.md`, and `docs/RESUME_KNOWLEDG
 3. Navigate directly to `http://localhost:5173/#about`, `/#skills`, `/#experience`, `/#projects`, `/#education`, and `/#contact`; confirm each target is reachable and not hidden behind the nav.
 4. Open `http://localhost:5173/Karan_Resume.pdf`; confirm the PDF loads. Return to the page and test the “Download Resume” button.
 5. At **360px, 390px, 768px, and 1280px**, check layout, text readability, no horizontal overflow, and buttons/links.
-6. Confirm the public page does not display the phone number and labels WebPulse “In development”.
+6. Confirm the public page does not display the phone number and labels WebPulse “Completed”.
 
 **Done when:** all required static content renders from the resume data and the PDF download works.
 

@@ -46,10 +46,19 @@ export default function Projects() {
             <div className="tag-list project-tags">
               {project.technologies.map((technology) => <span className="tag" key={technology}>{technology}</span>)}
             </div>
-            {project.githubUrl && (
-              <a className="project-github-link" href={project.githubUrl} target="_blank" rel="noreferrer">
-                View on GitHub <span aria-hidden="true">↗</span>
-              </a>
+            {(project.githubUrl || project.dockerHubUrl) && (
+              <div className="project-links">
+                {project.githubUrl && (
+                  <a className="project-link" href={project.githubUrl} target="_blank" rel="noreferrer">
+                    View on GitHub <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                {project.dockerHubUrl && (
+                  <a className="project-link" href={project.dockerHubUrl} target="_blank" rel="noreferrer">
+                    View Docker image <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
             )}
           </article>
         ))}
