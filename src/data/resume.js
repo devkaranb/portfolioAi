@@ -4,7 +4,7 @@ const resume = {
     title: 'Backend Engineer',
     location: 'Delhi, India',
     email: 'karanbastola87@gmail.com',
-    linkedIn: 'https://linkedin.com/in/karanbastola',
+    linkedIn: 'https://www.linkedin.com/in/karan-bastola-95782230a/',
     linkedInLabel: 'linkedin.com/in/karanbastola',
     phone: '+91-8860922438',
     experienceSummary: '2+ years of professional experience',
