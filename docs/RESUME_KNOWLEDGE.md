@@ -20,7 +20,7 @@ Backend developer with 2+ years of professional experience building, maintaining
 
 - Programming languages: PHP, JavaScript
 - Backend: Laravel, Node.js, RESTful APIs, Webhooks, Event-Driven Architecture, MVC
-- Databases: MySQL, database operations, query optimization
+- Databases: MySQL, SQLite, Redis, database operations, query optimization
 - Authentication and security: authentication, authorization, session management, JWT, OAuth 2.0
 - Server and infrastructure: Nginx, load-balancing concepts, server configuration
 - Frontend: HTML5, CSS3, AngularJS, AJAX, Bootstrap

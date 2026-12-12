@@ -21,7 +21,7 @@ const resume = {
       group: 'Backend',
       items: ['Laravel', 'Node.js', 'RESTful APIs', 'Webhooks', 'Event-Driven Architecture', 'MVC'],
     },
-    { group: 'Database', items: ['MySQL', 'Database operations', 'Query optimization'] },
+    { group: 'Database', items: ['MySQL', 'SQLite', 'Redis', 'Database operations', 'Query optimization'] },
     {
       group: 'Auth & Security',
       items: ['Authentication', 'Authorization', 'Session management', 'JWT', 'OAuth 2.0'],

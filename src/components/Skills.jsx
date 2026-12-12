@@ -1,6 +1,41 @@
 import React from 'react'
 import resume from '../data/resume.js'
 
+const itemIcons = {
+  PHP: 'php',
+  JavaScript: 'javascript',
+  Laravel: 'laravel',
+  'Node.js': 'nodejs',
+  'RESTful APIs': 'api',
+  Webhooks: 'webhook',
+  'Event-Driven Architecture': 'architecture',
+  MVC: 'mvc',
+  MySQL: 'mysql',
+  SQLite: 'sqlite',
+  Redis: 'redis',
+  'Database operations': 'database',
+  'Query optimization': 'database',
+  Authentication: 'auth',
+  Authorization: 'auth',
+  'Session management': 'auth',
+  JWT: 'auth',
+  'OAuth 2.0': 'auth',
+  Nginx: 'nginx',
+  'Load-balancing concepts': 'architecture',
+  'Server configuration': 'server',
+  HTML5: 'html5',
+  CSS3: 'css3',
+  AngularJS: 'angularjs',
+  AJAX: 'ajax',
+  Bootstrap: 'bootstrap',
+  Git: 'git',
+  Docker: 'docker',
+  'Version control': 'git',
+  Debugging: 'engineering',
+  'Performance optimization': 'performance',
+  'Production support': 'support',
+}
+
 export default function Skills() {
   function updateSpotlight(event) {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
@@ -23,7 +58,14 @@ export default function Skills() {
               <h3>{group}</h3>
             </div>
             <div className="tag-list">
-              {items.map((item) => <span className="tag" key={item}>{item}</span>)}
+              {items.map((item) => (
+                <span className="tag skill-tag" key={item} title={item}>
+                  <span className="skill-icon" aria-hidden="true">
+                    <img src={`/skills/${itemIcons[item]}.svg`} alt="" loading="lazy" />
+                  </span>
+                  <span>{item}</span>
+                </span>
+              ))}
             </div>
           </article>
         ))}
