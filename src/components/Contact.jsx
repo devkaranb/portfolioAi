@@ -4,7 +4,8 @@ import resume from '../data/resume.js'
 export default function Contact() {
   return (
     <section className="contact-section section-wrap" id="contact" aria-labelledby="contact-title">
-      <div className="contact-panel reveal">
+      <span className="section-watermark is-left" data-parallax="-0.7" aria-hidden="true">POST /contact</span>
+      <div className="contact-panel reveal" data-parallax="-0.25">
         <div className="contact-copy">
           <p className="eyebrow">06 / Contact</p>
           <h2 id="contact-title">Let’s build something <span>reliable.</span></h2>

@@ -4,6 +4,11 @@ import resume from '../data/resume.js'
 export default function Hero() {
   return (
     <section className="hero section-wrap" id="home" aria-labelledby="hero-title">
+      <span className="hero-chip chip-php" data-parallax="-0.9" aria-hidden="true">PHP</span>
+      <span className="hero-chip chip-laravel" data-parallax="0.55" aria-hidden="true">Laravel</span>
+      <span className="hero-chip chip-mysql" data-parallax="-0.5" aria-hidden="true">MySQL</span>
+      <span className="hero-chip chip-redis" data-parallax="0.85" aria-hidden="true">Redis</span>
+      <div className="hero-main" data-parallax="-0.35">
       <span className="pill"><span className="live" /> Open to new opportunities</span>
       <div className="hero-profile">
         <img
@@ -42,6 +47,13 @@ export default function Hero() {
         <div><b>2+</b><span>Years experience</span></div>
         <div><b>PHP</b><span>Primary language</span></div>
         <div><b>AI</b><span>WebPulse project</span></div>
+      </div>
+      <div className="hero-terminal" data-parallax="0.5" aria-hidden="true">
+        <div className="term-bar"><i /><i /><i /><span>terminal</span></div>
+        <p><span className="term-prompt">$</span> php artisan serve</p>
+        <p>GET /projects <span className="term-ok">200 OK</span></p>
+        <p className="term-dim">{'// Laravel · REST APIs · MySQL'}</p>
+      </div>
       </div>
     </section>
   )

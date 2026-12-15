@@ -46,13 +46,14 @@ export default function Skills() {
 
   return (
     <section className="content-section section-wrap" id="skills" aria-labelledby="skills-title">
+      <span className="section-watermark is-left" data-parallax="-0.7" aria-hidden="true">GET /skills</span>
       <div className="section-heading reveal">
         <p className="eyebrow">02 / Toolkit</p>
         <h2 id="skills-title">Tools of the <span>trade.</span></h2>
       </div>
       <div className="skills-grid">
         {resume.skills.map(({ group, items }, index) => (
-          <article className="skill-card reveal" data-group={group} onPointerMove={updateSpotlight} key={group}>
+          <article className="skill-card reveal" data-parallax={['0', '0.45', '-0.3'][index % 3]} data-stagger data-group={group} onPointerMove={updateSpotlight} key={group}>
             <div className="skill-card-top">
               <span className="skill-number">{String(index + 1).padStart(2, '0')}</span>
               <h3>{group}</h3>

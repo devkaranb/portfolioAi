@@ -4,13 +4,14 @@ import resume from '../data/resume.js'
 export default function Projects() {
   return (
     <section className="content-section section-wrap" id="projects" aria-labelledby="projects-title">
+      <span className="section-watermark is-left" data-parallax="-0.7" aria-hidden="true">GET /projects</span>
       <div className="section-heading reveal">
         <p className="eyebrow">04 / Selected work</p>
         <h2 id="projects-title">Projects with <span>purpose.</span></h2>
       </div>
       <div className="projects-grid">
         {resume.projects.map((project, index) => (
-          <article className={`project-card reveal${index === 0 ? ' project-featured' : ''}`} key={project.name}>
+          <article className={`project-card reveal${index === 0 ? ' project-featured' : ''}`} data-parallax={index === 0 ? '0' : '0.4'} data-stagger key={project.name}>
             <div className={`project-visual project-visual-${index === 0 ? 'pulse' : 'realtime'}`} aria-hidden="true">
               {index === 0 ? (
                 <div className="project-dashboard">

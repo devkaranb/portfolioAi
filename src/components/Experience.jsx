@@ -7,11 +7,12 @@ export default function Experience() {
 
   return (
     <section className="content-section section-wrap" id="experience" aria-labelledby="experience-title">
+      <span className="section-watermark" data-parallax="-0.7" aria-hidden="true">GET /experience</span>
       <div className="section-heading reveal">
         <p className="eyebrow">03 / Experience</p>
         <h2 id="experience-title">Work in <span>practice.</span></h2>
       </div>
-      <article className="experience-card reveal">
+      <article className="experience-card reveal" data-parallax="0.25">
         <div className="experience-head">
           <div>
             <p className="eyebrow">{experience.period}</p>
