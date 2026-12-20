@@ -19,16 +19,16 @@ const resume = {
     { group: 'Languages', items: ['PHP', 'JavaScript'] },
     {
       group: 'Backend',
-      items: ['Laravel', 'Node.js', 'RESTful APIs', 'Webhooks', 'Event-Driven Architecture', 'MVC'],
+      items: ['Laravel', 'Node.js', 'Express', 'RESTful APIs', 'Webhooks', 'Event-Driven Architecture', 'MVC'],
     },
-    { group: 'Database', items: ['MySQL', 'SQLite', 'Redis', 'Database operations', 'Query optimization'] },
+    { group: 'Database', items: ['MySQL', 'PostgreSQL', 'pgvector', 'SQLite', 'Redis', 'Full-text search', 'Database operations', 'Query optimization'] },
     {
       group: 'Auth & Security',
       items: ['Authentication', 'Authorization', 'Session management', 'JWT', 'OAuth 2.0'],
     },
     {
       group: 'Server & Infrastructure',
-      items: ['Nginx', 'Load-balancing concepts', 'Server configuration'],
+      items: ['Nginx', 'Docker', 'Ollama', 'Gemini API', 'Load-balancing concepts', 'Server configuration'],
     },
     { group: 'Frontend', items: ['HTML5', 'CSS3', 'AngularJS', 'AJAX', 'Bootstrap'] },
     {
@@ -54,29 +54,39 @@ const resume = {
   },
   projects: [
     {
+      name: 'RAG Knowledge Chat',
+      image: '/images/RAG.png',
+      subtitle: 'Hybrid Search · Local Embeddings · Grounded AI Answers',
+      status: '',
+      problem: 'Visitors need reliable answers grounded in uploaded documents.',
+      solution: 'Built document ingestion and hybrid retrieval with local embeddings, source citations, and abstention when evidence is weak.',
+      description: 'A document Q&A application with a visitor chat and protected admin area.',
+      details: [],
+      technologies: ['Node.js', 'Express', 'EJS', 'PostgreSQL', 'pgvector', 'Ollama · EmbeddingGemma 300M', 'Gemini'],
+      githubUrl: 'https://github.com/devkaranb/Rag-Hybrid-Search',
+    },
+    {
       name: 'WebPulse',
+      image: '/images/WebPulse.png',
       subtitle: 'AI-Powered Website Health Monitoring Platform',
       status: 'Completed',
-      description:
-        'An AI-powered platform built to monitor and analyze websites, identify quality issues, and help owners improve website health.',
-      details: [
-        'Analyzes SEO, performance, accessibility, broken links, mobile compatibility, metadata, and security indicators.',
-        'Uses a Laravel 13 backend and the Laravel AI SDK for AI-assisted analysis and actionable recommendations.',
-      ],
+      problem: 'Website owners need to find quality issues and prioritize improvements.',
+      solution: 'Built a health analysis workflow covering SEO, performance, accessibility, broken links, mobile compatibility, metadata, and security indicators, with AI-assisted recommendations.',
+      description: 'An AI-powered platform for monitoring website health and surfacing actionable improvements.',
+      details: [],
       technologies: ['Laravel 13', 'PHP', 'Laravel AI SDK'],
       githubUrl: 'https://github.com/devkaranb/WebPulse',
       dockerHubUrl: 'https://hub.docker.com/repository/docker/karanbastola87/webpulse/',
     },
     {
       name: 'Laravel Web Application',
+      image: '/images/laravel_web_app.png',
       subtitle: 'Real-Time Features · 2025',
       status: '',
-      description:
-        'Built a full-stack Laravel application with user authentication, role-based authorization, and session management.',
-      details: [
-        'Implemented real-time notifications and live chat using webhooks and event-driven architecture.',
-        'Built responsive interfaces and applied structured design, error handling, and query optimization.',
-      ],
+      problem: 'Users need secure access and real-time communication in a web application.',
+      solution: 'Built authentication, role-based access, session management, live chat, and notifications with webhooks and event-driven architecture.',
+      description: 'A full-stack Laravel application with real-time features.',
+      details: [],
       technologies: ['Laravel', 'PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript', 'AngularJS', 'Bootstrap'],
     },
   ],
