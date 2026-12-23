@@ -120,11 +120,6 @@ export default function App() {
       <div className="progress" aria-hidden="true" />
       <div className="bg" aria-hidden="true">
         <div className="bg-grid" />
-        <div className="bg-lanes">
-          <span className="lane lane-one"><i /></span>
-          <span className="lane lane-two"><i /></span>
-          <span className="lane lane-three"><i /></span>
-        </div>
         <div className="blob b1" />
         <div className="blob b2" />
         <div className="blob b3" />
